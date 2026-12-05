@@ -14,6 +14,10 @@ RUN npm install --no-audit --no-fund
 
 COPY custom-formats.ts config/custom-formats.ts
 COPY config.js config/config.js
+COPY mods/gen9randompick data/mods/gen9randompick
+COPY random-battles/gen9randompick data/random-battles/gen9randompick
+# เอาโหมดอื่นของ Showdown ออกทั้งหมด เหลือแค่โหมดของเรา (custom-formats.ts)
+RUN echo "export const Formats: import('../sim/dex-formats').FormatList = [];" > config/formats.ts
 RUN node build
 
 ENV PORT=8000
